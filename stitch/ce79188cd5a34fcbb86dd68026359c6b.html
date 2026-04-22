@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+
+<html class="light" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SAYAC - Error State</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary": "#00288e",
+                    "surface-container-high": "#e6e8ea",
+                    "on-tertiary": "#ffffff",
+                    "surface-variant": "#e0e3e5",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed-variant": "#004395",
+                    "outline": "#757684",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-surface": "#191c1e",
+                    "tertiary-fixed": "#ffdbce",
+                    "on-primary": "#ffffff",
+                    "surface-dim": "#d8dadc",
+                    "inverse-surface": "#2d3133",
+                    "inverse-primary": "#b8c4ff",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed-dim": "#ffb59a",
+                    "on-primary-fixed": "#001453",
+                    "secondary-container": "#2170e4",
+                    "error-container": "#ffdad6",
+                    "tertiary": "#611e00",
+                    "secondary-fixed-dim": "#adc6ff",
+                    "surface-container-highest": "#e0e3e5",
+                    "primary-fixed-dim": "#b8c4ff",
+                    "secondary": "#0058be",
+                    "surface-container": "#eceef0",
+                    "on-surface-variant": "#444653",
+                    "on-tertiary-fixed": "#380d00",
+                    "on-error": "#ffffff",
+                    "background": "#f7f9fb",
+                    "on-secondary-container": "#fefcff",
+                    "on-tertiary-fixed-variant": "#802a00",
+                    "tertiary-container": "#872d00",
+                    "on-primary-fixed-variant": "#173bab",
+                    "on-background": "#191c1e",
+                    "surface": "#f7f9fb",
+                    "surface-bright": "#f7f9fb",
+                    "on-secondary": "#ffffff",
+                    "surface-container-low": "#f2f4f6",
+                    "primary-fixed": "#dde1ff",
+                    "on-secondary-fixed": "#001a42",
+                    "outline-variant": "#c4c5d5",
+                    "primary-container": "#1e40af",
+                    "secondary-fixed": "#d8e2ff",
+                    "on-primary-container": "#a8b8ff",
+                    "surface-tint": "#3755c3",
+                    "on-tertiary-container": "#ffa583",
+                    "on-error-container": "#93000a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "display": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          }
+        }
+      }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
+<header class="fixed top-0 w-full z-50 bg-[#f7f9fb] dark:bg-slate-950 font-['Inter'] antialiased tracking-tight">
+<div class="flex justify-between items-center px-6 py-4 max-w-screen-2xl mx-auto">
+<span class="text-lg font-semibold tracking-widest text-[#191c1e] dark:text-slate-100">SAYAC</span>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-[#00288e] dark:text-[#1e40af] text-xl cursor-pointer hover:bg-slate-200/50 dark:hover:bg-slate-800/50 p-2 rounded-full active:scale-95 transition-transform duration-200" data-icon="history">history</span>
+<span class="material-symbols-outlined text-[#00288e] dark:text-[#1e40af] text-xl cursor-pointer hover:bg-slate-200/50 dark:hover:bg-slate-800/50 p-2 rounded-full active:scale-95 transition-transform duration-200" data-icon="settings">settings</span>
+</div>
+</div>
+<div class="w-full h-px bg-[#e6e8ea] dark:bg-slate-900 hidden"></div>
+</header>
+<main class="flex-grow flex items-center justify-center pt-24 pb-24 px-6 md:px-8">
+<div class="w-full max-w-md mx-auto">
+<div class="bg-surface-container-lowest rounded-xl p-8 md:p-12 text-center flex flex-col items-center justify-center min-h-[320px] shadow-[0_4px_24px_rgba(25,28,30,0.02)]">
+<div class="w-16 h-16 bg-error-container rounded-full flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-error text-3xl" data-icon="warning" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<h1 class="text-lg font-semibold text-on-surface mb-3 tracking-tight">Veri yüklenirken bir hata oluştu</h1>
+<p class="text-base text-on-surface-variant mb-8 font-normal leading-relaxed max-w-[280px]">
+                    Bağlantınızı kontrol edin veya uygulamayı yenilemeyi deneyin.
+                </p>
+<button class="bg-gradient-to-br from-primary to-primary-container text-white px-8 py-3.5 rounded-lg font-semibold text-[15px] tracking-wide w-full max-w-[240px] flex items-center justify-center gap-2 hover:opacity-90 transition-opacity active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-surface">
+<span class="material-symbols-outlined text-[18px]" data-icon="refresh">refresh</span>
+<span>Sıfırla ve Başlat</span>
+</button>
+</div>
+</div>
+</main>
+<nav class="fixed bottom-0 w-full z-50 rounded-t-[24px] bg-white/80 dark:bg-slate-900/80 backdrop-blur-md shadow-[0_-4px_24px_rgba(25,28,30,0.06)] md:hidden">
+<div class="flex justify-around items-center px-4 pt-3 pb-6">
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-4 py-1 hover:text-[#00288e] dark:hover:text-blue-200 transition-colors active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="counter_1">counter_1</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-[0.1em] uppercase">Sayaç</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-4 py-1 hover:text-[#00288e] dark:hover:text-blue-200 transition-colors active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="archive">archive</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-[0.1em] uppercase">Arşiv</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-4 py-1 hover:text-[#00288e] dark:hover:text-blue-200 transition-colors active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="person">person</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-[0.1em] uppercase">Profil</span>
+</a>
+</div>
+</nav>
+</body></html>

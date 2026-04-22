@@ -1,0 +1,211 @@
+# Ürün Gereksinimleri Dokümanı — Sayac Uygulaması
+
+## 1. Genel Bakış
+
+Sayac Uygulaması, kullanıcıların basit bir sayaç üzerinden sayı artırma, azaltma ve sıfırlama işlemleri yapmalarını sağlayan minimal bir web uygulamasıdır. React 18, Vite, TypeScript ve Tailwind CSS ile geliştirilmektedir. Uygulama tek sayfalu bir SPA olarak tasarlanmış olup kullanıcı arayüzü tamamen Türkçe'dir. Hedef kitle genel kullanıcı kitlesidir; her yaştan insan rahatlıkla kullanabilir.
+
+## 2. Hedefler
+
+- Kullanıcının bir sayaç değerini artırma, azaltma ve sıfırlama işlemlerini yapabilmesi
+- Sayac değerinin tarayıcıda localStorage üzerinden kalıcı olarak saklanması
+- Minimum 60 FPS animasyonlarla akıcı bir kullanıcı deneyimi sunulması
+- Mobil uyumlu (responsive) tasarım ile 320px'den 1920px'e kadar tüm ekran boyutlarında düzgün görüntülenmesi
+- WCAG 2.1 AA standartlarına uygun erişilebilir tasarım
+- İlk yükleme süresinin 2 saniyenin altında olması
+- Butonların minimum 44x44px dokunma hedefi sağlaması
+
+## 3. Tech Stack Detayı
+
+- **Framework:** React 18.3 (TypeScript ile)
+- **Build Tool:** Vite 5.x
+- **Styling:** Tailwind CSS 3.x
+- **State Management:** React useState + useEffect (localStorage senkronizasyonu için)
+- **Storage:** localStorage (tarayıcı yerel depolama)
+- **Routing:** Yok (tek sayfa, SPA)
+- **Icons:** Lucide React
+- **Language:** Türkçe (tüm kullanıcı metinleri)
+
+## 4. Fonksiyonel Gereksinimler
+
+### 4.1 Sayı Artırma (Arttır)
+- Her tıklamada sayaç değeri 1 artar
+- Üst sınır yoktur (pozitif tamsayılar)
+- Buton etiketi: "Arttır"
+- Artış animasyonu: 200ms ease-out scale + renk geçişi
+- Başarı durumu: Sayaç değeri anında güncellenir, animasyon oynar
+- Klavye desteği: Enter veya Space tuşu ile tetiklenebilir
+
+### 4.2 Sayı Azaltma (Azalt)
+- Her tıklamada sayaç değeri 1 azalır
+- Alt sınır: 0 (sıfırın altına düşmez)
+- Azalt butonu sayaç 0 iken devre dışı (disabled) görünür
+- Buton etiketi: "Azalt"
+- Azalış animasyonu: 200ms ease-out scale efekti
+- Hata durumu: Sayaç 0 iken tıklanamaz, cursor: not-allowed
+- Klavye desteği: Enter veya Space tuşu ile tetiklenebilir
+
+### 4.3 Sayıyı Sıfırlama (Sıfırla)
+- Sayaç değerini 0'a resetler
+- Onay gerektirmez (doğrudan sıfırlar)
+- Buton etiketi: "Sıfırla"
+- Sıfırlama sonrası sayaç 0 olarak gösterilir
+- localStorage'dan da silinir
+- Klavye desteği: Enter veya Space tuşu ile tetiklenebilir
+
+### 4.4 Sayı Görüntüleme
+- Ekranın ortasında büyük font ile mevcut sayaç değeri gösterilir
+- Font boyutu: 64px (mobilde 48px)
+- Renk: Primary (#1e40af)
+- Animasyon: Değer değiştiğinde hafif scale pulse efekti
+
+### 4.5 Kalıcı Depolama (localStorage)
+- Her değişiklikte otomatik olarak localStorage'a kaydedilir
+- Key: "sayac-deger"
+- Sayfa yenilendiğinde son değer yüklenir
+- localStorage erişim hatasında sessizce devam eder (console.warn)
+
+## 5. Veri Modeli
+
+### CounterState
+```
+counter: number // Varsayılan: 0, Min: 0, Max: sinirsiz (pozitif tamsayi)
+```
+
+### localStorage Schema
+```
+Key: "sayac-deger"
+Value: string (number.toString())
+```
+
+## 6. UI/UX Gereksinimleri
+
+### 6.1 Design System — Minimal
+
+**Aesthetic:** Minimal
+Temiz, sade, beyaz alan ağırlıklı tasarım. Karmaşık olmayan, odaklanmış arayüz.
+
+**Renk Paleti:**
+- Primary: #1e40af (Koyu Mavi)
+- Secondary: #3b82f6 (Açık Mavi)
+- Background: #f8fafc (Çok Açık Gri)
+- Surface: #ffffff (Beyaz)
+- Text: #1e293b (Koyu Gri)
+- Text Secondary: #64748b (Orta Gri)
+- Border: #e2e8f0 (Açık Gri Kenar)
+- Success: #22c55e (Yeşil)
+- Error: #ef4444 (Kırmızı)
+- Warning: #f59e0b (Turuncu)
+- Disabled: #cbd5e1 (Gri)
+
+**Tipografi:**
+- Heading Font: Inter (Google Fonts), fallback: system-ui, sans-serif
+- Body Font: Inter (Google Fonts), fallback: system-ui, sans-serif
+- Heading Size: 64px (counter display)
+- Body Size: 16px
+- Button Size: 16px, font-weight: 600
+
+**Icon Library:** Lucide React (Plus, Minus, RotateCcw)
+
+**Spacing Scale:**
+4px, 8px, 16px, 24px, 32px, 48px, 64px
+
+**Border Radius:**
+- Butonlar: 12px
+- Kart: 16px
+- Input yok
+
+**Shadow:**
+- Kart gölgesi: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)
+- Buton hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1)
+
+### 6.2 Bileşen Durumları
+
+**Buton (Arttır/Azalt/Sıfırla):**
+- Default: Primary (#1e40af) bg, beyaz text, rounded-12px
+- Hover: scale(1.05), shadow artışı
+- Active: scale(0.98)
+- Disabled: #cbd5e1 bg, #94a3b8 text, cursor: not-allowed
+- Focus: 3px ring (#3b82f6), outline-offset: 2px
+
+**Sayaç Değeri:**
+- Default: 64px, #1e40af, font-weight: 700
+- Değişim anı: scale(1.1) → scale(1), 200ms
+
+## 7. Non-Functional Requirements
+
+### 7.1 Performans
+- İlk yükleme (Lighthouse): < 2 saniye
+- Bundle size hedefi: < 100KB gzipped
+- Animasyon FPS: >= 60 FPS
+- Herhangi bir etkileşim gecikmesi: < 100ms
+
+### 7.2 Erişilebilirlik (WCAG 2.1 AA)
+- Tüm butonlarda aria-label tanımlı
+- Keyboard navigation: Tab ile gezinme, Enter/Space ile tetikleme
+- Screen reader uyumlu: Ekran okuyucu sayaç değerini okuyabilir (aria-live)
+- Kontrast oranı: Primary text ≥ 7:1 (AAA), Button text ≥ 4.5:1 (AA)
+- Focus state: Tüm interactive elementlerde görünür focus ring
+- Touch hedefleri: Minimum 44x44px
+
+### 7.3 Tarayıcı Desteği
+- Chrome 90+
+- Firefox 88+
+- Safari 14+
+- Edge 90+
+- iOS Safari 14+
+- Android Chrome 90+
+- Responsive: 320px (mobil) → 1920px (desktop)
+
+## 8. Proje Yapısı
+
+```
+sayac-app-21044/
+├── public/
+│   └── vite.svg
+├── src/
+│   ├── components/
+│   │   ├── Counter.tsx          # Ana sayaç bileşeni
+│   │   ├── CounterButton.tsx    # Yeniden kullanılabilir buton
+│   │   └── Icons.tsx           # Lucide icon exportları
+│   ├── hooks/
+│   │   └── useCounter.ts        # Sayaç state ve localStorage mantığı
+│   ├── types/
+│   │   └── index.ts             # TypeScript tipleri
+│   ├── App.tsx
+│   ├── main.tsx
+│   └── index.css                # Tailwind base + custom stiller
+├── index.html
+├── package.json
+├── tsconfig.json
+├── vite.config.ts
+└── tailwind.config.js
+```
+
+## 9. Window State (testing/dogfood)
+
+```javascript
+window.app = {
+  state: 'idle',
+  counter: 0,
+  storageKey: 'sayac-deger'
+}
+```
+
+## 10. Ekranlar
+
+| # | Ekran Adı | Tür | Açıklama |
+|---|-----------|-----|----------|
+| 1 | Ana Sayfa | counter | Tek sayfa, ortada sayaç değeri ve üç buton (Arttır, Azalt, Sıfırla) |
+| 2 | Empty State | info | localStorage boş veya hatalıysa sayaç 0 olarak başlar |
+| 3 | Error State | info | localStorage erişim hatasında sessizce 0 ile devam |
+
+Generate a SEPARATE screen design for EVERY page, view, modal, dialog, tab panel, and settings screen described in this PRD. Do NOT skip ANY screen — even if it seems minor.
+
+MANDATORY SCREENS:
+- If the PRD mentions "settings" or "ayarlar" → generate a Settings screen
+- If the PRD mentions tabs or bottom navigation → generate EACH tab view as a separate screen
+- If the PRD mentions modals (statistics, help, share, confirmation) → generate each as a separate screen
+- If the PRD mentions error states, empty states, loading states → generate those too
+- Generate at least as many screens as there are distinct views/pages/modals in the PRD
+
+All visible text must be in Turkish. Use a dark, modern theme.
